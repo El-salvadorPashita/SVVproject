@@ -33,7 +33,7 @@ class FoodDataTable extends DataTable
      */
     public function query(Food $model): QueryBuilder
     {
-        return $model->newQuery();
+        return $model->newQuery()->select( 'id','name', 'price','end_date','created_at');
     }
 
     /**
@@ -42,19 +42,19 @@ class FoodDataTable extends DataTable
     public function html(): HtmlBuilder
     {
         return $this->builder()
-                    ->setTableId('food-table')
                     ->columns($this->getColumns())
-                    ->minifiedAjax()
-                    ->orderBy(1)
-                    ->selectStyleSingle()
-                    ->buttons([
-                        Button::make('add'),
-                        Button::make('excel'),
-                        Button::make('csv'),
-                        Button::make('pdf'),
-                        Button::make('print'),
-                        Button::make('reset'),
-                        Button::make('reload')
+                    ->parameters([
+                        'dom' => 'Bfrtip',
+                        'order' => [1, 'asc'],
+                        'select' => [
+                            'style' => 'os',
+                            'selector' => 'td:first-child',
+                        ],
+                        'buttons' => [
+                            ['extend' => 'create', 'editor' => 'editor'],
+                            ['extend' => 'edit', 'editor' => 'editor'],
+                            ['extend' => 'remove', 'editor' => 'editor'],
+                        ]
                     ]);
     }
 
@@ -64,15 +64,19 @@ class FoodDataTable extends DataTable
     public function getColumns(): array
     {
         return [
-            Column::computed('action')
-                  ->exportable(false)
-                  ->printable(false)
-                  ->width(60)
-                  ->addClass('text-center'),
-            Column::make('id'),
-            Column::make('add your columns'),
-            Column::make('created_at'),
-            Column::make('updated_at'),
+             [
+                'data' => null,
+                'defaultContent' => '',
+                'className' => 'select-checkbox',
+                'title' => '',
+                'orderable' => false,
+                'searchable' => false
+            ],
+            'id',
+            'name',
+            'price',
+            'end_date',
+            'created_at'
         ];
     }
 
